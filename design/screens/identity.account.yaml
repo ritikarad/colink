@@ -1,0 +1,63 @@
+# design/screens/identity.account.yaml — recorded by /waypoint.design-flow, 2026-12-08
+# Layout 1b B (directed 2026-12-08): summary card + sections.
+version: 1
+context: identity
+screen: account
+archetype: detail
+
+wireframe: |
+  ┌────────────────────────┬─────────────────────────────────────────┐
+  │ ┌────────────────────┐ │ Details                                 │
+  │ │ [NR]               │ │   Email address  nisha@copointai.com    │
+  │ │ Nisha Rao          │ │   Joined         8 Dec 2026             │
+  │ │ nisha@copointai.com│ │   Password       Reset password (link)  │
+  │ └────────────────────┘ │ ─────────────────────────────────────── │
+  │                        │ Delete account                          │
+  │                        │   Permanently deletes your notes, 1:1s, │
+  │                        │   questions, reminders and visions.     │
+  │                        │   Your CoAsk posts stay, as "Former     │
+  │                        │   member".                              │
+  │                        │   [ Delete account ]  (red outline)     │
+  └────────────────────────┴─────────────────────────────────────────┘
+  (<= 768 px: summary card stacks above the sections)
+  
+  Delete dialog (surface: dialog, severity: irreversible-high-value):
+  ┌ Delete your account? ─────────────────────────────┐
+  │ This permanently deletes your private notes,      │
+  │ 1:1s, questions, reminders and visions.           │
+  │ Type nisha@copointai.com to confirm.              │
+  │ [_______________________________]                 │
+  │                    [ Cancel ]  [ Delete account ] │  (red; enabled when it matches)
+  └───────────────────────────────────────────────────┘
+
+copy:
+  empty:
+    first_use: "Your account details appear here."
+    no_results: "No account details found. Log out and log in again."
+    error: "CoLink could not load your account. Refresh the page."
+    no_permission: "Log in to view your account."
+  errors:
+    - case: confirm-mismatch
+      message: "The text does not match your email address. Type it exactly as shown."
+    - case: delete-failed
+      message: "CoLink could not delete your account. Nothing was deleted; try again."
+
+walkthrough:
+  - q: knows-what-to-do
+    finding: "The page holds details and one action; deletion consequences are spelled out before the button."
+    resolution: "Body text names what is deleted and what stays."
+  - q: sees-it-worked
+    finding: "Deleting logs out and lands on log-in with a toast 'Account deleted'."
+    resolution: "Toast on log-in; cannot be shown on a page that no longer exists."
+  - q: can-recover
+    finding: "Cancel closes the dialog with nothing changed; the delete button stays disabled until the email matches."
+    resolution: "Type-to-confirm per QOC-identity-002."
+  - q: primary-action-home
+    finding: "Detail archetype puts the primary action in the header; this view's only action is Delete account, which the brand renders red, never filled navy."
+    resolution: "Delete account is the view's single action, placed in its own section per the directed layout 1b B."
+
+rejections: []
+mockup:
+  state: proposed
+  proposed_at: 2026-12-08
+  artifact: design/mockups/identity.account.html

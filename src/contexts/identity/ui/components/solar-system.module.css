@@ -1,0 +1,155 @@
+/* Auth hero solar system (COLINK-SIGNIN-HANDOFF). Colours only from brand tokens. */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes unspin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 30px 8px color-mix(in srgb, var(--cp-hero-planet) 45%, transparent),
+      0 0 90px 30px color-mix(in srgb, var(--cp-hero-planet) 18%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 40px 12px color-mix(in srgb, var(--cp-hero-planet) 60%, transparent),
+      0 0 120px 44px color-mix(in srgb, var(--cp-hero-planet) 24%, transparent);
+  }
+}
+
+.system {
+  position: relative;
+  width: 460px;
+  height: 460px;
+  margin: auto;
+  flex: none;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--cp-hero-planet) 20%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cp-hero-planet) 6%, transparent) inset;
+  animation: spin var(--t) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+/* A short light trail behind the lead planet (0°), sweeping back 75°. */
+.trail {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 15deg,
+    color-mix(in srgb, var(--cp-hero-planet-soft) 55%, var(--cp-hero-planet)) 90deg,
+    transparent 90.6deg
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--cp-hero-edge) calc(100% - 2px));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cp-hero-planet) 80%, transparent));
+}
+
+.arm {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--a));
+}
+
+.body {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--a)));
+}
+
+/* Counter-rotates with the ring's own duration and delay so initials stay upright. */
+.upright {
+  display: grid;
+  place-items: center;
+  animation: unspin var(--t) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+.planet {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--cp-size-md);
+  font-weight: var(--cp-font-weight-strong);
+  color: var(--cp-hero-edge);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--cp-hero-star) 70%, var(--cp-hero-planet-soft)),
+    var(--cp-hero-planet) 70%
+  );
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--cp-hero-planet) 55%, transparent);
+}
+
+.soft {
+  background: radial-gradient(circle at 35% 30%, var(--cp-hero-star), var(--cp-hero-planet-soft) 70%);
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--cp-hero-planet-soft) 50%, transparent);
+}
+
+.moon {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cp-hero-star) 70%, var(--cp-hero-planet-soft));
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--cp-hero-planet-soft) 70%, transparent);
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--cp-hero-star) 55%, var(--cp-color-highlight));
+  display: grid;
+  place-items: center;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cp-hero-planet) 28%, transparent), transparent 70%);
+}
+
+.sunMark {
+  height: auto;
+  width: 66px;
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply; /* the mark file has a white ground; on the white sun it disappears */
+}
+
+@media (max-height: 819px) {
+  .system {
+    transform: scale(0.82);
+    margin-block: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .upright,
+  .sun {
+    animation: none;
+  }
+}

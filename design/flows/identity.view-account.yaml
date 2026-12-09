@@ -1,0 +1,24 @@
+# design/flows/identity.view-account.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: account
+cta: view
+command: nav:identity.account
+event: none
+severity: recoverable
+surface: page
+labels:
+  button: "View account"
+feedback:
+  success: null  # navigation
+read_models: [rm:identity.me]
+screens:
+  - screen: colink-home
+  - screen: account
+    fields:
+      - field: name
+        reads_from: rm:identity.me
+      - field: email address
+        reads_from: rm:identity.me
+      - field: joined date
+        reads_from: rm:identity.me

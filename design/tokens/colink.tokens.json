@@ -1,0 +1,218 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "colink tokens v2 — CoPoint brand core, taken verbatim from revops2 (design/tokens/revops2.tokens.json, PRODUCT.md § Brand Commitments). RevOps-only tokens (stakeholder dispositions, pipeline layout) omitted. These win over the generic waypoint.tokens.json. Projected into one CSS variables file in code; no raw colour anywhere else. v2 (2026-12-08, QOC-brand-001): values corrected to the official CoPoint palette — Navy #132948, Grey #F8F8F8, Carolina Blue #489CD3.",
+  "color": {
+    "ground": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "surface": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "surface-muted": {
+      "$value": "#f8f8f8",
+      "$type": "color",
+      "$description": "CoPoint Grey (official palette); secondary neutral"
+    },
+    "border": {
+      "$value": "#e3e8ef",
+      "$type": "color",
+      "$description": "hairline"
+    },
+    "border-strong": {
+      "$value": "#d9dee4",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "#132948",
+      "$type": "color",
+      "$description": "CoPoint navy as ink for headings and figures"
+    },
+    "text-body": {
+      "$value": "#3d4a5c",
+      "$type": "color"
+    },
+    "text-muted": {
+      "$value": "#5c6b7e",
+      "$type": "color"
+    },
+    "accent": {
+      "$value": "#132948",
+      "$type": "color",
+      "$description": "CoPoint Navy (official palette, PMS 2767) — the single accent: primary button, selection, active toggles, focus"
+    },
+    "accent-strong": {
+      "$value": "#0e1e36",
+      "$type": "color",
+      "$description": "navy-deep: Navy #132948 at 72% lightness; accent hover and pressed"
+    },
+    "on-accent": {
+      "$value": "#ffffff",
+      "$type": "color"
+    },
+    "highlight": {
+      "$value": "#e0ecf5",
+      "$type": "color",
+      "$description": "pale sky: hover, selected row, drop target"
+    },
+    "highlight-strong": {
+      "$value": "#c1dcf0",
+      "$type": "color"
+    },
+    "sky": {
+      "$value": "#489cd3",
+      "$type": "color",
+      "$description": "CoPoint Carolina Blue (PMS 542); charts, bars, illustration — never text (3.0:1 on white)"
+    },
+    "good": {
+      "$value": "#2e7d4f",
+      "$type": "color",
+      "$description": "semantic success; never an accent"
+    },
+    "warn": {
+      "$value": "#b7791f",
+      "$type": "color",
+      "$description": "semantic warning; never an accent"
+    },
+    "critical": {
+      "$value": "#c62828",
+      "$type": "color",
+      "$description": "semantic error, overdue, destructive"
+    }
+  },
+  "font": {
+    "family": {
+      "$value": "Cabin, system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "family-condensed": {
+      "$value": "'Cabin Condensed', Cabin, system-ui, sans-serif",
+      "$type": "fontFamily"
+    },
+    "weight-regular": {
+      "$value": 400,
+      "$type": "fontWeight"
+    },
+    "weight-strong": {
+      "$value": 600,
+      "$type": "fontWeight"
+    }
+  },
+  "size": {
+    "xs": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "sm": {
+      "$value": "13px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "figure": {
+      "$value": "26px",
+      "$type": "dimension"
+    },
+    "display": {
+      "$value": "34px",
+      "$type": "dimension",
+      "$description": "auth hero headline only (COLINK-SIGNIN-HANDOFF, 2026-12-08)"
+    }
+  },
+  "space": {
+    "1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "cards, inputs, buttons"
+    },
+    "lg": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "panels, drawers, dialogs"
+    }
+  },
+  "elevation": {
+    "flat": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "cards: hairline border only"
+    },
+    "raised": {
+      "$value": "0 8px 24px rgba(16, 42, 76, 0.12)",
+      "$type": "shadow",
+      "$description": "drawers, dialogs"
+    }
+  },
+  "hero": {
+    "glow": {
+      "$value": "#1d4374",
+      "$type": "color",
+      "$description": "auth hero radial centre"
+    },
+    "edge": {
+      "$value": "#0a1a30",
+      "$type": "color",
+      "$description": "auth hero vignette edge"
+    },
+    "planet": {
+      "$value": "#489cd3",
+      "$type": "color",
+      "$description": "Carolina Blue: orbit planets, trails, glow (decorative)"
+    },
+    "planet-soft": {
+      "$value": "#c9e1f5",
+      "$type": "color",
+      "$description": "alternate planets; subline on navy"
+    },
+    "star": {
+      "$value": "#ffffff",
+      "$type": "color",
+      "$description": "starfield dots and sun core"
+    }
+  }
+}

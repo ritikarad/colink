@@ -1,0 +1,11 @@
+extends: existence
+message: "Internal or banned vocabulary must not appear in UI strings."
+level: error
+ignorecase: true
+tokens:
+  - 'admin flag'
+  - 'credential'
+  - 'session'
+  - 'please'
+  - 'click here'
+  - 'are you sure'

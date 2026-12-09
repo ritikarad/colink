@@ -1,0 +1,112 @@
+# design/glossary/identity.yaml — seam ledger for bc:identity (schema v1)
+# Adjudicated by /waypoint.design-model identity, 2026-12-08.
+# Direction: D1 C (Create account + log in/log out/reset), D2 A (type-to-confirm delete),
+# D4 no changes (name stays on sign-up).
+version: 1
+context: identity
+
+terms:
+  account:
+    zone: shared
+    status: ratified
+    mapping: same
+    domain: [agg:identity.account, concept:identity.account]
+    banned_synonyms: [user account, login, profile, registration]
+    note: "profile is reserved for the member's public introduction (profile context)"
+  password:
+    zone: shared
+    status: ratified
+    mapping: renamed
+    domain: [concept:identity.credential]
+    domain_aliases_hidden: [credential]
+    banned_synonyms: [passcode, passphrase, credentials]
+  email address:
+    zone: shared
+    status: ratified
+    mapping: same
+    domain: [agg:identity.account]
+    banned_synonyms: [username, login email]
+  verification link:
+    zone: ui-only
+    status: ratified
+    rationale: an emailed one-time link; the verification record has no identity a member sees
+    banned_synonyms: [activation link, confirmation link]
+  reset link:
+    zone: ui-only
+    status: ratified
+    rationale: an emailed one-time link for choosing a new password
+    banned_synonyms: [recovery link, magic link]
+  session:
+    zone: domain-only
+    status: ratified
+    rationale: members never see or manage sessions in the MVP
+  admin flag:
+    zone: domain-only
+    status: ratified
+    rationale: surfaces only as moderation affordances in CoAsk (Phase 4)
+
+ctas:
+  - object: account
+    verb: create
+    roles: [visitor]
+    command: cmd:identity.sign-up
+    severity: recoverable
+    surface: page
+    why: a new hire gets their own private CoLink with a CoPoint email
+    placements: [sign-up]
+  - object: account
+    verb: log-in
+    roles: [visitor]
+    command: cmd:identity.log-in
+    severity: recoverable
+    surface: page
+    why: members come back to their notes on any browser
+    placements: [log-in]
+  - object: account
+    verb: log-out
+    roles: [member]
+    command: cmd:identity.log-out
+    severity: recoverable
+    surface: inline
+    why: ends the visit on a shared or borrowed machine; logging in again undoes it
+    placements: [rail-account-menu]
+  - object: password
+    verb: reset
+    roles: [visitor, member]
+    command: cmd:identity.request-password-reset
+    severity: recoverable
+    surface: page
+    why: a forgotten password must not lock someone out of their private notes
+    placements: [log-in, reset-password, account]
+  - object: password
+    verb: save
+    roles: [visitor]
+    command: cmd:identity.reset-password
+    severity: recoverable
+    surface: page
+    why: the reset link lands on a form where the new password is chosen and committed
+    placements: [new-password]
+  - object: verification link
+    verb: resend
+    roles: [visitor]
+    command: cmd:identity.resend-verification
+    severity: recoverable
+    surface: inline
+    why: verification emails get lost; the member must not be stuck before first use
+    placements: [verify-email, log-in]
+  - object: account
+    verb: view
+    roles: [member]
+    command: nav:identity.account
+    severity: recoverable
+    surface: page
+    why: the account page is where email, joined date and deletion live
+    placements: [rail-account-menu]
+  - object: account
+    verb: delete
+    roles: [member]
+    command: cmd:identity.delete-account
+    severity: irreversible-high-value
+    surface: dialog
+    why: deletes every private note for good; type-to-confirm with the email address (QOC-identity-002)
+    placements: [account]

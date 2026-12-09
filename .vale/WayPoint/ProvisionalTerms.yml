@@ -1,0 +1,19 @@
+extends: substitution
+message: "Provisional ledger term: '%s' is the candidate replacement for '%s'."
+level: warning
+ignorecase: true
+swap:
+  about me: my introduction
+  contacts map: orbit map
+  dashboard: colink
+  directory: people
+  forum: coask
+  home: colink
+  members: people
+  my day: colink
+  my intro: my introduction
+  my profile: my introduction
+  network: orbit map
+  q&a: coask
+  questions board: coask
+  team: people

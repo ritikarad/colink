@@ -1,0 +1,59 @@
+# design/screens/identity.log-in.yaml — recorded by /waypoint.design-flow, 2026-12-08
+# Layout 1a B, hero re-rendered 2026-12-08 from the developer's solar-system prototype (COLINK-SIGNIN-HANDOFF):
+# decorative hero + white card; < 960 px wide the hero hides; < 820 px tall the solar system scales to 0.82.
+version: 1
+context: identity
+screen: log-in
+archetype: form
+
+wireframe: |
+  ┌────────────────────────────────┬─────────────────────────────────┐
+  │ (hero: navy glow, faint stars) │                                 │
+  │                                │  Log in                         │
+  │        .    RR    .            │  Welcome back to CoLink.        │
+  │    SB     KT       US          │                                 │
+  │       VG  (mark)  DB           │  Email address  [_____________] │
+  │ Everyone in your orbit,        │  Password       [_____________] │
+  │ in one place.                  │  Forgot password?  (link)       │
+  │ Your notes stay yours —        │  [######## Log in ########]     │
+  │ only you can see them.         │  No account? Create account     │
+  │ (c) 2026 CoPoint AI            │                                 │
+  └────────────────────────────────┴─────────────────────────────────┘
+     (< 960 px wide: hero hidden, card only; card = CoPoint mark + CoLink)
+
+copy:
+  empty:
+    first_use: "Log in with your CoPoint email address and password."
+    no_results: "No account matches this email address. Check it or create an account."
+    error: "CoLink could not log you in. Try again in a minute."
+    no_permission: "You are already logged in. View your CoLink home."
+  errors:
+    - case: wrong-credentials
+      message: "The email address or password is wrong. Check both, or reset your password."
+    - case: not-verified
+      message: "This email address is not verified yet. Open the verification link or resend it."
+    - case: too-many-attempts
+      message: "Too many attempts from this browser. Wait a minute, then try again."
+
+walkthrough:
+  - q: knows-what-to-do
+    finding: "Two fields and Log in; reset and sign-up are links, so only one filled button."
+    resolution: "Forgot password? sits under the password field."
+  - q: sees-it-worked
+    finding: "Success lands on CoLink home."
+    resolution: "Redirect to / or to the page that asked for log-in."
+  - q: can-recover
+    finding: "Unverified accounts get a Resend verification link in the error itself."
+    resolution: "not-verified error carries the resend action inline."
+
+rejections:
+  - rejected_by: Ritika
+    rejected_at: 2026-12-08
+    scope: rendering
+    reason: "Brand panel: the white logo box and the CoLink text on navy look pasted on. Do not re-offer the boxed logo on navy."
+mockup:
+  state: approved
+  approved_by: Ritika
+  approved_at: 2026-12-08
+  content_hash: 6d483033acb7
+  artifact: design/mockups/identity.log-in.html

@@ -1,0 +1,16 @@
+# design/objects/frame.yaml — app frame navigation (schema v1)
+# Directed by Ritika, 2026-12-08 (QOC-frame-001). Entries for later phases stay hidden
+# until their phase ships.
+version: 1
+context: frame
+
+objects: {}
+
+navigation:
+  entry_points: [colink-home, my-introduction, people, coask, orbit-map, account]
+  rail_order: [colink-home, my-introduction, people, coask, orbit-map]
+  rail_footer: [account]
+  spine: [people, introduction-detail]
+  reachability:
+    - { object: introduction, via: people, representation: link }
+    - { object: account, via: rail-account-menu, representation: link }

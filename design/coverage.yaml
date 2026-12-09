@@ -1,0 +1,22 @@
+# design/coverage.yaml — design coverage map (schema v1)
+# MACHINE-WRITTEN ONLY: stamped by /waypoint.design-* actions; hand edits are
+# a review finding. States: missing | provisional | draft | ratified | stale.
+# Post-v2 `ratified` stamps carry `ratified_by` (the human at the checkpoint —
+# DC-FR-023); a ratified stamp without it is a gate finding (v1 stamps are
+# grandfathered until re-ratification). Agents stamp only `provisional`.
+version: 1
+contexts:
+  identity:
+    glossary: ratified
+    objects: ratified
+    ratified_at: 2026-12-08
+    ratified_by: Ritika
+    flows: ratified
+    flows_at: 2026-12-08
+    ratified_sids: [agg:identity.account, concept:identity.account, concept:identity.credential, cmd:identity.sign-up, cmd:identity.log-in, cmd:identity.log-out, cmd:identity.request-password-reset, cmd:identity.reset-password, cmd:identity.resend-verification, cmd:identity.delete-account]
+  frame:
+    glossary: provisional
+    objects: provisional
+    stamped_at: 2026-12-08
+    flows: draft
+    note: navigation directed by developer; nav labels await adjudication in their contexts; frame.objects ratification pending

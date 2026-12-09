@@ -1,0 +1,299 @@
+# WayPoint Project Manifest
+#
+# This file is the central registry for your WayPoint project.
+# Claude reads this file first to understand project structure and state.
+#
+# Structure:
+#   - project: Basic project info
+#   - phases: Workflow phases with their agents and I/O patterns
+#   - agents: Agent personas with their capabilities
+#   - documents: Registry of specs, plans, and tasks with summaries
+#
+# Usage:
+#   - waypoint init: Generates this file
+#   - waypoint sync: Updates document registry from file system
+#   - Phase commands: Read this to understand current state
+#
+# Tips:
+#   - Add summaries and keywords when creating new documents
+#   - Update status as documents move through workflow
+#   - Use keywords for quick semantic lookup
+#
+# Generated: 2026-12-08T07:52:04.922Z
+
+waypoint:
+  version: "1.0"
+  generatedAt: 2026-12-08T07:52:04.922Z
+project:
+  name: colink
+  type: greenfield
+  track: solo
+phases:
+  discover:
+    agent: analyst
+    description: Analyze existing codebase or explore problem space
+    inputs:
+      - user-request
+    outputs:
+      - .waypoint/specs/discovery.md
+  brainstorm:
+    agent: brainstorm-coach
+    description: Facilitate creative brainstorming session
+    inputs:
+      - user-request
+      - discovery.md
+    outputs:
+      - .waypoint/specs/brainstorm-{topic}.md
+  constitute:
+    agent: architect
+    description: Review and customize project constitution
+    inputs:
+      - .waypoint/constitution.md
+    outputs:
+      - .waypoint/constitution.md
+  specify:
+    agent: product-manager
+    description: Create feature specification document
+    inputs:
+      - user-request
+      - discovery.md
+    outputs:
+      - .waypoint/specs/{feature}.md
+    templates:
+      - .waypoint/templates/spec-template.md
+  clarify:
+    agent: analyst
+    description: Resolve specification ambiguities
+    inputs:
+      - .waypoint/specs/{feature}.md
+    outputs:
+      - .waypoint/specs/{feature}.md
+  architect:
+    agent: architect
+    description: Create technical design for specification
+    inputs:
+      - .waypoint/specs/{feature}.md
+      - .waypoint/constitution.md
+    outputs:
+      - .waypoint/plans/{feature}.md
+    templates:
+      - .waypoint/templates/plan-template.md
+  plan:
+    agent: scrum-master
+    description: Break technical design into executable tasks
+    inputs:
+      - .waypoint/plans/{feature}.md
+    outputs:
+      - .waypoint/tasks/{feature}/task-{n}.md
+    templates:
+      - .waypoint/templates/task-template.md
+  implement:
+    agent: developer
+    description: Implement task following project conventions
+    inputs:
+      - .waypoint/tasks/{feature}/task-{n}.md
+      - .waypoint/constitution.md
+    outputs:
+      - source-code
+      - tests
+  review:
+    agent: qa
+    description: Review implementation for quality and compliance
+    inputs:
+      - source-code
+      - tests
+      - .waypoint/tasks/{feature}/task-{n}.md
+    outputs:
+      - approval
+      - feedback
+  extend:
+    agent: module-architect
+    description: Add new stacks, architectures, or modules
+    inputs:
+      - user-request
+    outputs:
+      - module-definition
+agents:
+  analyst:
+    role: analyst
+    file: .claude/commands/waypoint/agents/analyst.md
+    capabilities:
+      - discover
+      - clarify
+      - risks
+      - questions
+      - analyze
+  brainstorm-coach:
+    role: brainstorm-coach
+    file: .claude/commands/waypoint/agents/brainstorm.md
+    capabilities:
+      - session
+      - techniques
+      - random
+      - organize
+      - ideate
+  product-manager:
+    role: product-manager
+    file: .claude/commands/waypoint/agents/pm.md
+    capabilities:
+      - spec
+      - story
+      - prioritize
+      - requirements
+  architect:
+    role: architect
+    file: .claude/commands/waypoint/agents/architect.md
+    capabilities:
+      - design
+      - review
+      - adr
+      - layers
+      - constitute
+  scrum-master:
+    role: scrum-master
+    file: .claude/commands/waypoint/agents/sm.md
+    capabilities:
+      - plan
+      - story
+      - estimate
+      - dependencies
+  developer:
+    role: developer
+    file: .claude/commands/waypoint/agents/dev.md
+    capabilities:
+      - implement
+      - test
+      - lint
+      - refactor
+  qa:
+    role: qa
+    file: .claude/commands/waypoint/agents/qa.md
+    capabilities:
+      - review
+      - security
+      - coverage
+      - checklist
+  module-architect:
+    role: module-architect
+    file: .claude/commands/waypoint/agents/modarch.md
+    capabilities:
+      - stack
+      - architecture
+      - examples
+      - validate
+  ux-designer:
+    role: ux-designer
+    file: .claude/commands/waypoint/agents/ux.md
+    capabilities:
+      - design
+      - experience-principles
+      - user-journey
+      - visual-foundation
+      - component-strategy
+      - a11y-audit
+      - lovable-prompt
+      - v0-prompt
+documents:
+  constitution: .waypoint/constitution.md
+  specs:
+    discovery:
+      path: .waypoint/specs/discovery.md
+      status: draft
+      created: 2026-12-08
+      updated: 2026-12-09
+      summary: >-
+        CoLink — private "second brain" for CoPoint new hires (people met in 1:1s,
+        who works on what, open questions, learnings). Candidate domain model,
+        11 open questions (G1–G11), risks (privacy of colleague notes is top).
+        Part 2 (2026-12-09, brownfield refresh): code snapshot of phases 0–1 vs plan rev 2 —
+        all local gates green (62 tests), no commits yet, drift D1–D11 (task-10 record stale,
+        frame/account mockups proposed, CSS modules vs ADR-008, no Playwright/CI/Vercel yet),
+        current risks and ordered next steps.
+      keywords: [colink, onboarding, new-hire, people, questions, learnings, discovery, drift, snapshot]
+    brainstorm-app-scope:
+      path: .waypoint/specs/brainstorm-app-scope.md
+      status: complete
+      created: 2026-12-08
+      summary: >-
+        MVP scope settled. Two zones (public intro + SO-style Q&A; private notebook,
+        to-dos, reminders, visions, learnings). Email+password auth, manual people
+        entry (M365 lookup v1.1), in-app reminders. Six bounded contexts phased
+        Identity → Profile → Notebook → Q&A → Personal growth → Insights.
+      keywords: [scope, mvp, bounded-contexts, phasing, privacy, qa-board, notebook]
+    colink-mvp:
+      path: .waypoint/specs/colink-mvp.md
+      status: draft
+      created: 2026-12-08
+      summary: >-
+        Product spec across six bounded contexts (identity, profile, notebook, qa,
+        growth, insights). 3 personas, 11 scenarios, FRs per context with MoSCoW,
+        NFRs (privacy/ownership, CoPoint brand, ≤465-line files), compliance review,
+        7 open questions. Architecture semantic sections in architecture/*.yaml.
+        Clarified 2026-12-08 (C1–C9): nav CoLink · My Introduction · People · CoAsk ·
+        Orbit Map; required profile picture, birthday, recent finds; up/down votes;
+        monthly goal replaces visions; "person" replaces colleague in UI. Plan needs update.
+        2026-12-08 (QOC-growth-001): the monthly item is labelled "vision" ("Vision for {month}"), not goal.
+      clarified: 2026-12-08
+      keywords: [spec, mvp, privacy, coask, people, orbit-map, notebook, intro, brand, ddd]
+  rules:
+    brand: .claude/rules/brand.md
+    code-structure: .claude/rules/code-structure.md
+    tokens: design/tokens/colink.tokens.json
+  design:
+    identity:
+      glossary: design/glossary/identity.yaml
+      objects: design/objects/identity.yaml
+      decisions: [design/decisions/QOC-identity-001-auth-verbs.md, design/decisions/QOC-identity-002-account-deletion.md]
+      status: ratified (Ritika, 2026-12-08)
+      summary: >-
+        Account, password, email address shared; verification/reset link ui-only; session
+        and admin flag domain-only. Labels Create account · Log in · Log out · Reset password;
+        account deletion is type-to-confirm.
+    frame:
+      glossary: design/glossary/frame.yaml
+      objects: design/objects/frame.yaml
+      decisions: [design/decisions/QOC-frame-001-menu-rail.md, design/decisions/QOC-growth-001-vision-label.md]
+      status: provisional
+      summary: >-
+        Rail: CoLink (home) · My Introduction · People · CoAsk · Orbit Map; account menu in
+        the footer. Direction changes the spec — open points go to /waypoint.clarify.
+    flows:
+      slices: design/flows/identity.*.yaml (8 CTAs)
+      screens: design/screens/{identity.sign-up,verify-email,log-in,reset-password,new-password,account,frame.colink-home}.yaml
+      machines: design/machines/identity.*.ts
+      mockups: design/mockups/index.html (rendered by design/tools/render-colink-mockups.py)
+      status: mockups proposed 2026-12-08 — awaiting approval
+    shared: design/glossary/_shared.yaml
+  plans:
+    colink-mvp:
+      path: .waypoint/plans/colink-mvp.md
+      spec: .waypoint/specs/colink-mvp.md
+      status: approved
+      created: 2026-12-08
+      summary: >-
+        Modular monolith, 6 DDD contexts. Next.js App Router + TS, Neon Postgres +
+        Drizzle (pg schema per context), Better Auth email/password, route handlers +
+        central apiClient + TanStack Query hooks, Tailwind bound to CoPoint tokens.
+        Owner-scoped repos (404 on foreign ids), dependency-cruiser boundaries,
+        465-line CI check. Phases 0 Foundation → 1 Identity … 6 Insights. ADR-001..010 approved.
+        Rev 2 (approved 2026-12-08, spec C1–C9): ADR-011 pictures in Postgres bytea behind
+        PictureStore + sharp; ADR-012 People/Orbit Map composed in notebook; ADR-013 Colleague →
+        Person; ADR-014 signed votes + score delta; MonthlyGoal replaces Vision.
+        Amendment 2026-12-08 (QOC-growth-001): MonthlyGoal renamed MonthlyVision (label "Vision for {month}").
+      revision: { number: 2, status: approved, approved_by: Ritika, date: 2026-12-08 }
+      keywords: [plan, nextjs, typescript, postgres, drizzle, better-auth, ddd, privacy, adr]
+  tasks:
+    colink-mvp:
+      plan: .waypoint/plans/colink-mvp.md
+      stubs: .waypoint/tasks/colink-mvp/phases-2-6-stubs.md
+      items:
+        - { id: task-01-scaffold, path: .waypoint/tasks/colink-mvp/task-01-scaffold.md, status: done }
+        - { id: task-02-brand-tokens, path: .waypoint/tasks/colink-mvp/task-02-brand-tokens.md, status: done }
+        - { id: task-03-shared-kernel, path: .waypoint/tasks/colink-mvp/task-03-shared-kernel.md, status: done }
+        - { id: task-04-http-and-api-client, path: .waypoint/tasks/colink-mvp/task-04-http-and-api-client.md, status: done }
+        - { id: task-05-database, path: .waypoint/tasks/colink-mvp/task-05-database.md, status: done }
+        - { id: task-06-quality-gates, path: .waypoint/tasks/colink-mvp/task-06-quality-gates.md, status: done }
+        - { id: task-07-identity-domain, path: .waypoint/tasks/colink-mvp/task-07-identity-domain.md, status: done }
+        - { id: task-08-identity-auth, path: .waypoint/tasks/colink-mvp/task-08-identity-auth.md, status: done }
+        - { id: task-09-ui-kit-and-frame, path: .waypoint/tasks/colink-mvp/task-09-ui-kit-and-frame.md, status: blocked-design-gate }
+        - { id: task-10-identity-screens, path: .waypoint/tasks/colink-mvp/task-10-identity-screens.md, status: blocked-design-gate }

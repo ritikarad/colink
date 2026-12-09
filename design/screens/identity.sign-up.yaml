@@ -1,0 +1,63 @@
+# design/screens/identity.sign-up.yaml — recorded by /waypoint.design-flow, 2026-12-08
+# Layout 1a B, hero re-rendered 2026-12-08 from the developer's solar-system prototype (COLINK-SIGNIN-HANDOFF):
+# decorative hero + white card; < 960 px wide the hero hides; < 820 px tall the solar system scales to 0.82.
+version: 1
+context: identity
+screen: sign-up
+archetype: form
+
+wireframe: |
+  ┌────────────────────────────────┬─────────────────────────────────┐
+  │ (hero: navy glow, faint stars) │                                 │
+  │                                │  Create account                 │
+  │        .    RR    .            │  Use your CoPoint email address.│
+  │    SB     KT       US          │                                 │
+  │       VG  (mark)  DB           │  Name           [_____________] │
+  │ Everyone in your orbit,        │  Email address  [_____________] │
+  │ in one place.                  │  Password       [_____________] │
+  │ Your notes stay yours —        │  At least 12 characters.        │
+  │ only you can see them.         │  [#### Create account ####]     │
+  │ (c) 2026 CoPoint AI            │  Have an account? Log in        │
+  └────────────────────────────────┴─────────────────────────────────┘
+     (< 960 px wide: hero hidden, card only; card = CoPoint mark + CoLink)
+
+copy:
+  empty:
+    first_use: "Create your CoLink account with your CoPoint email address."
+    no_results: "No account matches. Check the email address or create an account."
+    error: "CoLink could not create your account. Try again in a minute."
+    no_permission: "You are already logged in. View your CoLink home."
+  errors:
+    - case: not-copoint
+      message: "This email address is not a CoPoint address. Use your CoPoint work email address."
+    - case: password-short
+      message: "This password is shorter than 12 characters. Add more characters."
+    - case: password-breached
+      message: "This password appears in a known data breach. Choose a different password."
+    - case: email-taken
+      message: "An account already uses this email address. Log in or reset your password."
+    - case: too-many-attempts
+      message: "Too many attempts from this browser. Wait a minute, then try again."
+
+walkthrough:
+  - q: knows-what-to-do
+    finding: "One form, three fields, one navy button; the CoPoint domain rule is stated above the fields."
+    resolution: "Kept the hint 'Use your CoPoint email address.' under the title."
+  - q: sees-it-worked
+    finding: "Success leaves the page for verify-email, which names the address the link went to."
+    resolution: "verify-email shows the address so a typo is visible."
+  - q: can-recover
+    finding: "Every rejection names the field and the fix; the form keeps what was typed except the password."
+    resolution: "Errors inline under the field, no timeout."
+
+rejections:
+  - rejected_by: Ritika
+    rejected_at: 2026-12-08
+    scope: rendering
+    reason: "Brand panel: the white logo box and the CoLink text on navy look pasted on. Do not re-offer the boxed logo on navy."
+mockup:
+  state: approved
+  approved_by: Ritika
+  approved_at: 2026-12-08
+  content_hash: 00c9bf362307
+  artifact: design/mockups/identity.sign-up.html

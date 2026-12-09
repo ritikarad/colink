@@ -1,0 +1,61 @@
+# Intended architecture — bc:profile (Phase 2, public). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:profile
+  name: Profile & Intro
+  description: >-
+    Each member's public intro — name, role, team, start date, what they work
+    on, quirky-question answers, picture, birthday and recent finds — listed on People.
+concepts:
+  - { id: concept:profile.member, kind: concept, name: Member, definition: "Public identity of an account; one per account" }
+  - { id: concept:profile.intro, kind: concept, name: Intro, definition: "A member's public self-description" }
+  - { id: concept:profile.quirky-answer, kind: concept, name: Quirky answer, definition: "Answer to one prompt from the fixed quirky-question set" }
+use_cases:
+  - { id: uc:profile.create-intro, name: Create intro, actor: member, involves: [concept:profile.intro] }
+  - { id: uc:profile.edit-intro, name: Edit intro, actor: member, involves: [concept:profile.intro, concept:profile.quirky-answer] }
+  - { id: uc:profile.browse-directory, name: Browse member directory, actor: member, involves: [concept:profile.member] }
+  - { id: uc:profile.view-intro, name: View intro, actor: member, involves: [concept:profile.intro] }
+vocabulary:
+  - { term: Member, zone: shared }
+  - { term: Intro, zone: shared }
+  - { term: Quirky question, zone: shared, status: provisional }
+  - { term: Recent find, zone: shared, status: provisional }
+layers:
+  - { id: layer:profile.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:profile.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:profile.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:profile.ui, order: 3, description: "context components and hooks" }
+aggregates:
+  - id: agg:profile.member
+    name: Member
+    root: true
+    identity: AccountId
+    value_objects: [vo:profile.display-name, vo:profile.quirky-answer, vo:profile.quirky-prompt, vo:profile.birthday, vo:profile.picture-ref]
+    invariants: ["one member per account", "only the owner edits the introduction", "one answer per quirky prompt", "finished = snippet + picture + ≥ 1 quirky answer", "birthday has no year"]
+    events: [IntroCreated, IntroEdited, IntroFinished]
+  - id: agg:profile.recent-find
+    name: RecentFind
+    root: true
+    value_objects: [vo:profile.safe-url]
+    invariants: ["only the author edits or deletes", "text ≤ 280"]
+ports:
+  - { id: port:profile.member-repository, name: MemberRepository }
+  - { id: port:profile.member-directory, name: MemberDirectory, description: "published read port: finished introductions — summary by id and full list (consumed by notebook, qa, insights)" }
+  - { id: port:profile.recent-find-repository, name: RecentFindRepository }
+  - { id: port:profile.picture-store, name: PictureStore, description: "save/load/delete processed picture bytes by member id (ADR-011)" }
+  - { id: port:profile.image-processor, name: ImageProcessor, description: "validate type/size, square-crop, resize 256 px, re-encode WebP (drops EXIF/GPS)" }
+adapters:
+  - { id: adapter:profile.drizzle-member-repository, implements: port:profile.member-repository, tech: Drizzle pg schema 'profile' }
+  - { id: adapter:profile.member-directory, implements: port:profile.member-directory, tech: in-process query }
+  - { id: adapter:profile.postgres-picture-store, implements: port:profile.picture-store, tech: "Drizzle bytea table profile.picture, FK identity.user ON DELETE CASCADE" }
+  - { id: adapter:profile.sharp-image-processor, implements: port:profile.image-processor, tech: sharp }
+rules:
+  - { id: rule:profile.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:profile.domain, target: [layer:profile.application, layer:profile.infrastructure, layer:profile.ui], severity: error }
+  - { id: rule:profile.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:profile.application, target: [layer:profile.infrastructure, layer:profile.ui], severity: error }
+  - { id: rule:profile.public-not-private, type: MUST_NOT_DEPEND_ON, source: bc:profile, target: [bc:notebook, bc:growth], severity: error }
+code_mapping:
+  - { match: 'src/contexts/profile/domain/**', realizes_layer: layer:profile.domain }
+  - { match: 'src/contexts/profile/application/**', realizes_layer: layer:profile.application }
+  - { match: 'src/contexts/profile/infrastructure/**', realizes_layer: layer:profile.infrastructure }
+  - { match: 'src/contexts/profile/ui/**', realizes_layer: layer:profile.ui }
+target_state: []

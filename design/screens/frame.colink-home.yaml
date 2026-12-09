@@ -1,0 +1,58 @@
+# design/screens/frame.colink-home.yaml — recorded by /waypoint.design-flow, 2026-12-08
+# Frame + home (directed 2026-12-08): rail 2a A; home 2b with reminders and to-dos side by side.
+version: 1
+context: frame
+screen: colink-home
+archetype: dashboard
+
+wireframe: |
+  ┌───────────────────┬────────────────────────────────────────────────────────┐
+  │ [logo] CoLink     │ Good morning, Nisha                                    │
+  │ > CoLink          │ ┌ Reminders ──────────── 2 ┐ ┌ To-dos ────────────── 3 ┐ │
+  │   My Introduction │ │ Catch up with Shruti     │ │ Finish capstone spec    │ │
+  │   People          │ │              due today   │ │              due Fri    │ │
+  │   CoAsk           │ └──────────────────────────┘ └─────────────────────────┘ │
+  │   Orbit Map       │ ┌ Questions for people · Only you ─────────────────── 4 ┐ │
+  │                   │ │ Arjun · How do we estimate CRs?                        │ │
+  │                   │ └────────────────────────────────────────────────────────┘ │
+  │ ───────────────── │ ┌ Vision for December ───────────────────────────────────┐ │
+  │ Nisha Rao       v │ │ "It's the end of my first month. I know who owns what…" │ │
+  │  Account · Log out│ └────────────────────────────────────────────────────────┘ │
+  └───────────────────┴────────────────────────────────────────────────────────┘
+  Rail 2a A: 240 px, full labels; selected = navy text on pale sky. <= 768 px: top bar + menu
+  button opening the rail as a drawer. Entries appear as their phase ships.
+  Home 2b (directed): Reminders and To-dos side by side, questions below, vision band last.
+  <= 768 px: one column in the same order.
+  
+  Phase 1 (rail shows only CoLink; panels not built yet):
+    Welcome to CoLink, Nisha
+    Your reminders, to-dos, questions for people and monthly vision will appear here.
+
+copy:
+  empty:
+    first_use: "Welcome to CoLink. Your reminders, to-dos, questions for people and monthly vision will appear here."
+    no_results: "Nothing is due today. New reminders and to-dos appear here when they are due."
+    error: "CoLink could not load your home page. Refresh the page."
+    no_permission: "Log in to view your CoLink home."
+  errors:
+    []
+
+walkthrough:
+  - q: knows-what-to-do
+    finding: "The rail names every destination in words; the home shows what is due first."
+    resolution: "Full-label rail (2a A) chosen over icons."
+  - q: sees-it-worked
+    finding: "Counts on each panel heading show how much is waiting."
+    resolution: "Count right-aligned in the panel title."
+  - q: can-recover
+    finding: "Each panel has its own error and empty copy once its phase ships; Phase 1 shows the welcome only."
+    resolution: "Phase 1 empty state has no action yet — recorded as design debt until Phase 2 adds Edit introduction."
+  - q: privacy-legible
+    finding: "Private panels carry 'Only you' in the title, because the rail no longer separates zones."
+    resolution: "Label on the questions panel; reminders, to-dos and vision are private by definition and labelled in their own phase."
+
+rejections: []
+mockup:
+  state: proposed
+  proposed_at: 2026-12-08
+  artifact: design/mockups/frame.colink-home.html

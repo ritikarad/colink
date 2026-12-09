@@ -1,0 +1,34 @@
+# design/glossary/frame.yaml — app frame (menu rail) vocabulary (schema v1)
+# Rail labels directed by Ritika, 2026-12-08 (QOC-frame-001). Each label is provisional
+# until the owning context's /waypoint.design-model run adjudicates the noun behind it.
+version: 1
+context: frame
+
+terms:
+  colink:
+    zone: ui-only
+    status: provisional
+    rationale: rail label for the home dashboard; same word as the product name
+    banned_synonyms: [home, dashboard, my day]
+  my introduction:
+    zone: ui-only
+    status: provisional
+    rationale: rail label for the member's own public introduction (profile context)
+    banned_synonyms: [my profile, about me, my intro]
+  people:
+    zone: ui-only
+    status: provisional
+    rationale: rail label for every member's introduction plus my private questions for them
+    banned_synonyms: [directory, members, team]
+  coask:
+    zone: ui-only
+    status: provisional
+    rationale: rail label for the public Q&A board (qa context)
+    banned_synonyms: [q&a, forum, questions board]
+  orbit map:
+    zone: ui-only
+    status: provisional
+    rationale: rail label for who to reach out to, ranked by recent conversations and 1:1s
+    banned_synonyms: [network, contacts map]
+
+ctas: []

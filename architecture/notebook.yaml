@@ -1,0 +1,79 @@
+# Intended architecture — bc:notebook (Phase 3, private, CORE). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:notebook
+  name: Notebook
+  description: >-
+    The owner's private record of people met, 1:1s and questions to ask a
+    specific person, plus the People and Orbit Map views composed from them. Every item is owned and visible only to its owner. May
+    reference a public Member by id; never exposes data to the public zone.
+concepts:
+  - { id: concept:notebook.person, kind: concept, name: Person, definition: "Owner's private entry about someone: linked to a Member (created on first use) or entered manually" }
+  - { id: concept:notebook.one-on-one, kind: concept, name: "1:1", definition: "A dated meeting with one or more people, with notes" }
+  - { id: concept:notebook.person-question, kind: concept, name: Question for a person, definition: "A question the owner plans to ask a person; open → answered" }
+  - { id: concept:notebook.person-page, kind: concept, name: Person page, definition: "Public introduction plus the owner's 'Only you' section for one person" }
+  - { id: concept:notebook.people, kind: concept, name: People, definition: "Finished introductions merged with the owner's person entries" }
+  - { id: concept:notebook.orbit-map, kind: concept, name: Orbit Map, definition: "People grouped never met / not talked in 3+ weeks / recently talked, from 1:1 dates" }
+use_cases:
+  - { id: uc:notebook.create-person, name: Create person, actor: member, involves: [concept:notebook.person] }
+  - { id: uc:notebook.ensure-person-for-member, name: Ensure person for member, actor: member, involves: [concept:notebook.person, concept:profile.member] }
+  - { id: uc:notebook.link-member, name: Link person to member, actor: member, involves: [concept:notebook.person, concept:profile.member] }
+  - { id: uc:notebook.record-one-on-one, name: Create 1:1, actor: member, involves: [concept:notebook.one-on-one, concept:notebook.person] }
+  - { id: uc:notebook.park-question, name: Create question for a person, actor: member, involves: [concept:notebook.person-question] }
+  - { id: uc:notebook.answer-question, name: Mark question answered, actor: member, involves: [concept:notebook.person-question] }
+  - { id: uc:notebook.view-person, name: View person page, actor: member, involves: [concept:notebook.person-page] }
+  - { id: uc:notebook.list-people, name: View People, actor: member, involves: [concept:notebook.people] }
+  - { id: uc:notebook.view-orbit, name: View Orbit Map, actor: member, involves: [concept:notebook.orbit-map] }
+vocabulary:
+  - { term: Person, zone: shared, status: provisional }
+  - { term: "1:1", zone: shared }
+  - { term: Orbit Map, zone: ui-only, status: provisional }
+  - { term: Owner, zone: domain-only }
+layers:
+  - { id: layer:notebook.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:notebook.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:notebook.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:notebook.ui, order: 3, description: "context components and hooks" }
+aggregates:
+  - id: agg:notebook.person
+    name: Person
+    root: true
+    references: [{ to: agg:profile.member, via: linkedMemberId, optional: true }]
+    value_objects: [vo:notebook.person-ref, vo:notebook.met-at]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound", "at most one Person per (owner, member)", "name required when not linked"]
+  - id: agg:notebook.one-on-one
+    name: OneOnOne
+    root: true
+    references: [{ to: agg:notebook.person, via: personIds, min: 1 }]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound"]
+  - id: agg:notebook.person-question
+    name: PersonQuestion
+    root: true
+    states: [open, answered]
+    references: [{ to: agg:notebook.person, via: personId }]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound"]
+  - id: policy:notebook.orbit
+    name: OrbitPolicy
+    description: "domain service: never-met | drifting (last 1:1 ≥ 21 days) | recent"
+read_models:
+  - { id: rm:notebook.people, name: People, sources: [port:notebook.member-directory, agg:notebook.person, agg:notebook.one-on-one, agg:notebook.person-question] }
+  - { id: rm:notebook.person-page, name: PersonPage, sources: [port:notebook.member-directory, agg:notebook.person, agg:notebook.one-on-one, agg:notebook.person-question] }
+  - { id: rm:notebook.orbit-map, name: OrbitMap, sources: [rm:notebook.people, policy:notebook.orbit] }
+ports:
+  - { id: port:notebook.person-repository, name: PersonRepository }
+  - { id: port:notebook.one-on-one-repository, name: OneOnOneRepository }
+  - { id: port:notebook.question-repository, name: PersonQuestionRepository }
+  - { id: port:notebook.member-directory, name: MemberDirectory, description: "consumes profile's published read port (finished introductions)" }
+  - { id: port:notebook.person-lookup, name: PersonLookup, description: "published, owner-scoped: consumed by growth" }
+adapters:
+  - { id: adapter:notebook.drizzle-repositories, implements: [port:notebook.person-repository, port:notebook.one-on-one-repository, port:notebook.question-repository], tech: Drizzle pg schema 'notebook' }
+  - { id: adapter:notebook.profile-directory, implements: port:notebook.member-directory, tech: "calls profile application query; 60 s in-memory cache" }
+rules:
+  - { id: rule:notebook.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:notebook.domain, target: [layer:notebook.application, layer:notebook.infrastructure, layer:notebook.ui], severity: error }
+  - { id: rule:notebook.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:notebook.application, target: [layer:notebook.infrastructure, layer:notebook.ui], severity: error }
+code_mapping:
+  - { match: 'src/contexts/notebook/domain/**', realizes_layer: layer:notebook.domain }
+  - { match: 'src/contexts/notebook/application/**', realizes_layer: layer:notebook.application }
+  - { match: 'src/contexts/notebook/infrastructure/**', realizes_layer: layer:notebook.infrastructure }
+  - { match: 'src/contexts/notebook/ui/**', realizes_layer: layer:notebook.ui }
+target_state: []

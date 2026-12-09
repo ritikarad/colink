@@ -1,0 +1,62 @@
+# Intended architecture — bc:qa (Phase 4, public, CORE). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:qa
+  name: Q&A board
+  description: >-
+    Stack Overflow–style questions and answers visible to every member: ask,
+    answer, vote, accept, tag, comment, admin hide.
+concepts:
+  - { id: concept:qa.question, kind: concept, name: Question, definition: "Public post with title, body and tags" }
+  - { id: concept:qa.answer, kind: concept, name: Answer, definition: "Public reply to a question; at most one accepted" }
+  - { id: concept:qa.vote, kind: concept, name: Vote, definition: "One member's upvote on a question or answer" }
+  - { id: concept:qa.tag, kind: concept, name: Tag, definition: "Topic label on a question" }
+use_cases:
+  - { id: uc:qa.ask, name: Ask question, actor: member, involves: [concept:qa.question, concept:qa.tag] }
+  - { id: uc:qa.answer, name: Answer question, actor: member, involves: [concept:qa.answer] }
+  - { id: uc:qa.accept, name: Accept answer, actor: asker, involves: [concept:qa.answer] }
+  - { id: uc:qa.vote, name: Vote, actor: member, involves: [concept:qa.vote] }
+  - { id: uc:qa.hide, name: Hide post, actor: admin, involves: [concept:qa.question, concept:qa.answer] }
+vocabulary:
+  - { term: Question, zone: shared }
+  - { term: Answer, zone: shared }
+  - { term: Accepted answer, zone: shared }
+  - { term: Tag, zone: shared }
+layers:
+  - { id: layer:qa.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:qa.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:qa.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:qa.ui, order: 3, description: "context components and hooks" }
+aggregates:
+  - id: agg:qa.question
+    name: Question
+    root: true
+    value_objects: [vo:qa.tag]
+    invariants: ["1–5 tags", "only author edits/accepts", "cannot delete once answered", "accepted answer belongs to this question"]
+    events: [QuestionAsked, AnswerAccepted]
+  - id: agg:qa.answer
+    name: Answer
+    root: true
+    references: [{ to: agg:qa.question, via: questionId }]
+    events: [AnswerPosted]
+  - id: entity:qa.vote
+    name: Vote
+    invariants: ["one per member per post", "value is +1 or −1", "no self-vote (VotingPolicy)", "post score = Σ value, updated by delta in the vote transaction"]
+ports:
+  - { id: port:qa.question-repository, name: QuestionRepository }
+  - { id: port:qa.answer-repository, name: AnswerRepository }
+  - { id: port:qa.vote-repository, name: VoteRepository }
+  - { id: port:qa.member-directory, name: MemberDirectory, description: "author display; 'Former member' when missing" }
+  - { id: port:qa.ask-question, name: AskQuestion, description: "published application entry used by growth's QuestionPublisher adapter" }
+adapters:
+  - { id: adapter:qa.drizzle-repositories, implements: [port:qa.question-repository, port:qa.answer-repository, port:qa.vote-repository], tech: Drizzle pg schema 'qa' }
+rules:
+  - { id: rule:qa.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:qa.domain, target: [layer:qa.application, layer:qa.infrastructure, layer:qa.ui], severity: error }
+  - { id: rule:qa.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:qa.application, target: [layer:qa.infrastructure, layer:qa.ui], severity: error }
+  - { id: rule:qa.public-not-private, type: MUST_NOT_DEPEND_ON, source: bc:qa, target: [bc:notebook, bc:growth], severity: error }
+code_mapping:
+  - { match: 'src/contexts/qa/domain/**', realizes_layer: layer:qa.domain }
+  - { match: 'src/contexts/qa/application/**', realizes_layer: layer:qa.application }
+  - { match: 'src/contexts/qa/infrastructure/**', realizes_layer: layer:qa.infrastructure }
+  - { match: 'src/contexts/qa/ui/**', realizes_layer: layer:qa.ui }
+target_state: []

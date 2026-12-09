@@ -1,0 +1,68 @@
+# Intended architecture — bc:growth (Phase 5, private). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:growth
+  name: Personal growth
+  description: >-
+    Owner-private to-dos, reminders, monthly visions and learnings. Only outward flow:
+    owner explicitly publishes a learning to bc:qa.
+concepts:
+  - { id: concept:growth.todo, kind: concept, name: To-do, definition: "Owner task; open → done" }
+  - { id: concept:growth.reminder, kind: concept, name: Reminder, definition: "Dated nudge, optionally about a person; shown in-app when due" }
+  - { id: concept:growth.monthly-vision, kind: concept, name: Monthly vision, definition: "One vision per calendar month; shown on CoLink home as \"Vision for {month}\"; past visions kept" }
+  - { id: concept:growth.learning, kind: concept, name: Learning, definition: "Private note of something learned; may be published to Q&A" }
+use_cases:
+  - { id: uc:growth.manage-todo, name: Create / complete to-do, actor: member, involves: [concept:growth.todo] }
+  - { id: uc:growth.set-reminder, name: Create reminder, actor: member, involves: [concept:growth.reminder, concept:notebook.person] }
+  - { id: uc:growth.set-monthly-vision, name: Edit monthly vision, actor: member, involves: [concept:growth.monthly-vision] }
+  - { id: uc:growth.record-learning, name: Create learning, actor: member, involves: [concept:growth.learning] }
+  - { id: uc:growth.publish-learning, name: Publish learning, actor: member, involves: [concept:growth.learning, concept:qa.question] }
+vocabulary:
+  - { term: To-do, zone: shared }
+  - { term: Reminder, zone: shared }
+  - { term: Monthly vision, zone: shared, status: provisional, banned_synonyms: [goal, monthly goal], decision: QOC-growth-001 }
+  - { term: Learning, zone: shared }
+layers:
+  - { id: layer:growth.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:growth.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:growth.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:growth.ui, order: 3, description: "context components and hooks" }
+aggregates:
+  - id: agg:growth.todo
+    name: Todo
+    root: true
+    states: [open, done]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound"]
+  - id: agg:growth.reminder
+    name: Reminder
+    root: true
+    states: [pending, dismissed]
+    references: [{ to: agg:notebook.person, via: personId, optional: true }]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound"]
+  - id: agg:growth.monthly-vision
+    name: MonthlyVision
+    root: true
+    value_objects: [vo:growth.year-month]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound", "one vision per (owner, month)", "past months are read-only"]
+  - id: agg:growth.learning
+    name: Learning
+    root: true
+    events: [LearningPublished]
+    invariants: ["ownerId immutable", "repository access always scoped by ownerId; foreign id → NotFound"]
+ports:
+  - { id: port:growth.repositories, name: "TodoRepository, ReminderRepository, MonthlyVisionRepository, LearningRepository" }
+  - { id: port:growth.person-lookup, name: PersonLookup, description: "consumes notebook's owner-scoped lookup" }
+  - { id: port:growth.question-publisher, name: QuestionPublisher, description: "the only private → public flow" }
+adapters:
+  - { id: adapter:growth.drizzle-repositories, implements: port:growth.repositories, tech: Drizzle pg schema 'growth' }
+  - { id: adapter:growth.notebook-lookup, implements: port:growth.person-lookup, tech: calls notebook application query }
+  - { id: adapter:growth.qa-publisher, implements: port:growth.question-publisher, tech: calls qa AskQuestion use case }
+rules:
+  - { id: rule:growth.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:growth.domain, target: [layer:growth.application, layer:growth.infrastructure, layer:growth.ui], severity: error }
+  - { id: rule:growth.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:growth.application, target: [layer:growth.infrastructure, layer:growth.ui], severity: error }
+code_mapping:
+  - { match: 'src/contexts/growth/domain/**', realizes_layer: layer:growth.domain }
+  - { match: 'src/contexts/growth/application/**', realizes_layer: layer:growth.application }
+  - { match: 'src/contexts/growth/infrastructure/**', realizes_layer: layer:growth.infrastructure }
+  - { match: 'src/contexts/growth/ui/**', realizes_layer: layer:growth.ui }
+target_state: []

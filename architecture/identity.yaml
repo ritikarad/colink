@@ -1,0 +1,47 @@
+# Intended architecture — bc:identity (Phase 1). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:identity
+  name: Identity & Access
+  description: >-
+    Accounts, email+password credentials, sessions and the admin flag. Generic
+    subdomain; upstream of every other context, which only see an account id.
+concepts:
+  - { id: concept:identity.account, kind: concept, name: Account, definition: "A registered login identified by a verified CoPoint email" }
+  - { id: concept:identity.credential, kind: concept, name: Credential, definition: "Hashed password bound to an account" }
+  - { id: concept:identity.session, kind: concept, name: Session, definition: "Authenticated browser session for an account" }
+use_cases:
+  - { id: uc:identity.sign-up, name: Sign up, actor: visitor, involves: [concept:identity.account, concept:identity.credential] }
+  - { id: uc:identity.log-in, name: Log in, actor: member, involves: [concept:identity.session] }
+  - { id: uc:identity.log-out, name: Log out, actor: member, involves: [concept:identity.session] }
+  - { id: uc:identity.reset-password, name: Reset password, actor: member, involves: [concept:identity.credential] }
+  - { id: uc:identity.delete-account, name: Delete account, actor: member, involves: [concept:identity.account] }
+vocabulary:
+  - { term: Account, zone: domain-only }
+  - { term: Sign up, zone: ui-only }
+  - { term: Log in, zone: ui-only }
+layers:
+  - { id: layer:identity.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:identity.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:identity.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:identity.ui, order: 3, description: "context components and hooks" }
+aggregates:
+  - id: agg:identity.account
+    name: Account
+    note: "tables owned by Better Auth (user, session, account, verification); domain exposes AccountId + Actor"
+    value_objects: [vo:identity.email-domain-policy, vo:identity.password-policy]
+ports:
+  - { id: port:identity.auth-provider, name: AuthProvider, description: "sign up / log in / session lookup → Actor" }
+  - { id: port:identity.breached-password-checker, name: BreachedPasswordChecker }
+adapters:
+  - { id: adapter:identity.better-auth, implements: port:identity.auth-provider, tech: Better Auth + Drizzle }
+  - { id: adapter:identity.hibp, implements: port:identity.breached-password-checker, tech: HIBP k-anonymity API }
+rules:
+  - { id: rule:identity.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:identity.domain, target: [layer:identity.application, layer:identity.infrastructure, layer:identity.ui], severity: error }
+  - { id: rule:identity.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:identity.application, target: [layer:identity.infrastructure, layer:identity.ui], severity: error }
+code_mapping:
+  - { match: 'src/contexts/identity/domain/**', realizes_layer: layer:identity.domain }
+  - { match: 'src/contexts/identity/application/**', realizes_layer: layer:identity.application }
+  - { match: 'src/contexts/identity/infrastructure/**', realizes_layer: layer:identity.infrastructure }
+  - { match: 'src/contexts/identity/ui/**', realizes_layer: layer:identity.ui }
+target_state: []

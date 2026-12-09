@@ -1,0 +1,21 @@
+# design/flows/identity.log-in.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: account
+cta: log-in
+command: cmd:identity.log-in
+event: evt:identity.logged-in
+severity: recoverable
+surface: page
+labels:
+  button: "Log in"
+feedback:
+  success: null  # navigates to colink-home
+read_models: [rm:identity.me]
+screens:
+  - screen: log-in
+    fields:
+      - field: email address
+        reads_from: form-input
+      - field: password
+        reads_from: form-input

@@ -1,0 +1,12 @@
+type: greenfield
+track: solo
+language: javascript
+deployment:
+  primary: vercel
+  targets:
+    - vercel
+  environments:
+    - development
+    - production
+memory:
+  contentCaptureConsent: true

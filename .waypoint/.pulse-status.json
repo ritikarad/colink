@@ -1,0 +1,11 @@
+{
+  "pid": 34616,
+  "startedAt": "2026-12-09T07:01:06.612Z",
+  "sessionsTailed": 5,
+  "lastSendAt": "2026-12-09T06:47:09.209Z",
+  "lastSendOk": true,
+  "eventsSent": 14,
+  "samplesSent": 84,
+  "queueDepth": 0,
+  "updatedAt": "2026-12-09T07:01:06.612Z"
+}

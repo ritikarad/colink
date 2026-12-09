@@ -1,0 +1,28 @@
+# design/glossary/_shared.yaml — organisation-wide vocabulary for colink (schema v1)
+# Roles every CTA row may reference, and the auth verb extension (QOC-identity-001).
+version: 1
+context: _shared
+
+# Canonical verbs come from the design constitution. The four below extend that
+# set for authentication only (QOC-identity-001, direction 2026-12-08).
+# STATUS: provisional until org-tier ratification — see design/debt.yaml.
+verb_extensions:
+  log-in: starts an authenticated visit with email + password        # banned: sign in, login (as verb)
+  log-out: ends the authenticated visit on this browser              # banned: sign out, logout (as verb)
+  reset: replaces a forgotten password through an emailed reset link # banned: recover, forgot (as a button)
+  resend: sends an already-issued email again (verification link)    # banned: re-send, send again
+
+roles:
+  visitor:
+    definition: someone on CoLink who is not logged in
+    provenance: colink, design-model identity 2026-12-08
+  member:
+    definition: any logged-in CoPoint employee with a verified account
+    provenance: org default
+  admin:
+    definition: member with the admin flag; moderates CoAsk (Phase 4)
+    provenance: org default
+
+terms: {}
+
+ctas: []

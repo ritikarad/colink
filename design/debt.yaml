@@ -1,0 +1,41 @@
+# design/debt.yaml — design debt ledger (schema v1)
+# MACHINE-WRITTEN ONLY. Appended by actions when a design suggestion is
+# declined (D2); entries are review findings until a design action resolves
+# them. Cleared by setting `resolved` — never by deleting history.
+# Kinds: design gaps (default), `trigger: migration` (brownfield relabels),
+# and `kind: comprehension` — unmapped vocabulary, unmappable workflows, or
+# unanswered schema questions hit during implement (never guessed through).
+version: 1
+entries:
+  - date: 2026-12-08
+    context: _shared
+    artifact: glossary
+    trigger: verb-extension
+    task: task-10-identity-screens
+    detail: auth verbs log in / log out / reset / resend need org-tier QOC ratification (QOC-identity-001)
+    resolved: null
+# entries:
+#   - date: 2026-09-05
+#     context: billing
+#     artifact: objects        # glossary | objects | flows
+#     trigger: new-cta
+#     task: usage-statements
+#     resolved: null           # or the design action run that cleared it
+  - date: 2026-12-08
+    context: frame
+    artifact: flows
+    trigger: empty-state-without-action
+    task: task-09-ui-kit-and-frame
+    detail: Phase 1 CoLink home welcome state has no primary action; clears in Phase 2 when Edit introduction ships
+    resolved: null
+  - date: 2026-12-08
+    context: identity
+    artifact: mockup
+    trigger: build-before-mockup-approval
+    task: task-10-identity-screens
+    detail: >-
+      Auth screens (sign-up, verify-email, log-in, reset-password, new-password) built on
+      developer direction from the supplied solar-system prototype and handoff, before their
+      static mockups were re-rendered and approved. Clears when the mockups are re-rendered to
+      the solar layout and approved. Hero white logo pending design (copoint-logo-white.svg).
+    resolved: 2026-12-08 mockups approved by Ritika (solar layout, palette QOC-brand-001)

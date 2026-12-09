@@ -1,0 +1,57 @@
+# design/screens/identity.verify-email.yaml — recorded by /waypoint.design-flow, 2026-12-08
+# Layout 1a B, hero re-rendered 2026-12-08 from the developer's solar-system prototype (COLINK-SIGNIN-HANDOFF):
+# decorative hero + white card; < 960 px wide the hero hides; < 820 px tall the solar system scales to 0.82.
+version: 1
+context: identity
+screen: verify-email
+archetype: form
+
+wireframe: |
+  ┌────────────────────────────────┬─────────────────────────────────┐
+  │ (hero: navy glow, faint stars) │                                 │
+  │                                │  Check your email               │
+  │        .    RR    .            │  We sent a verification link to │
+  │    SB     KT       US          │                                 │
+  │       VG  (mark)  DB           │  nisha@copointai.com.           │
+  │ Everyone in your orbit,        │  Open it to finish creating     │
+  │ in one place.                  │  your account.                  │
+  │ Your notes stay yours —        │  [ Resend verification link ]   │
+  │ only you can see them.         │  Wrong address? Create account  │
+  │ (c) 2026 CoPoint AI            │                                 │
+  └────────────────────────────────┴─────────────────────────────────┘
+     (< 960 px wide: hero hidden, card only; card = CoPoint mark + CoLink)
+
+copy:
+  empty:
+    first_use: "Open the verification link we emailed you to finish creating your account."
+    no_results: "No pending verification for this address. Create an account or log in."
+    error: "CoLink could not send the verification link. Try again in a minute."
+    no_permission: "You are already logged in. View your CoLink home."
+  errors:
+    - case: link-expired
+      message: "This verification link has expired. Resend the verification link."
+    - case: too-many-attempts
+      message: "Too many verification links requested. Wait a minute, then resend."
+
+walkthrough:
+  - q: knows-what-to-do
+    finding: "The page says where the link went and what to do with it."
+    resolution: "Address shown in the body text."
+  - q: sees-it-worked
+    finding: "Resend confirms with 'Verification link sent' on the same screen."
+    resolution: "Inline confirmation, no toast."
+  - q: can-recover
+    finding: "Wrong address leads back to Create account."
+    resolution: "Link under the resend button."
+
+rejections:
+  - rejected_by: Ritika
+    rejected_at: 2026-12-08
+    scope: rendering
+    reason: "Brand panel: the white logo box and the CoLink text on navy look pasted on. Do not re-offer the boxed logo on navy."
+mockup:
+  state: approved
+  approved_by: Ritika
+  approved_at: 2026-12-08
+  content_hash: 059b78d235f1
+  artifact: design/mockups/identity.verify-email.html

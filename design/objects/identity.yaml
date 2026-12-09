@@ -1,0 +1,36 @@
+# design/objects/identity.yaml — object map for bc:identity (schema v1)
+# Recorded by /waypoint.design-model identity, 2026-12-08. Navigation for the
+# whole app frame lives in design/objects/frame.yaml.
+version: 1
+context: identity
+
+objects:
+  account:
+    definition: >-
+      A member's login to CoLink, identified by a verified CoPoint email address.
+      Holds nothing public; the public face is the member's introduction.
+    attributes:
+      - { name: email address, class: core, rank: 1 }
+      - { name: name, class: core, rank: 2 }
+      - { name: verified, class: metadata, rank: 3, note: "shown only while unverified (banner)" }
+      - { name: joined date, class: metadata, rank: 4 }
+    card_fields: []
+    default_sort: null
+    relationships:
+      - { to: password, cardinality: "1:1", representation: link, note: "never shown as a value; edited only through reset" }
+      - { to: introduction, cardinality: "1:1", context: profile, representation: link, note: "Phase 2 — cross-context" }
+  password:
+    definition: The secret a member logs in with; at least 12 characters and not on a breached list.
+    attributes:
+      - { name: password, class: core, rank: 1, note: "write-only" }
+    card_fields: []
+    default_sort: null
+    relationships:
+      - { to: account, cardinality: "1:1", representation: link }
+
+navigation:
+  entry_points: [sign-up, log-in]
+  spine: [log-in, colink-home]
+  reachability:
+    - { object: account, via: rail-account-menu, representation: link }
+    - { object: password, via: log-in, representation: link }

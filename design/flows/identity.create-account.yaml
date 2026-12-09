@@ -1,0 +1,27 @@
+# design/flows/identity.create-account.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: account
+cta: create
+command: cmd:identity.sign-up
+event: evt:identity.account-created
+severity: recoverable
+surface: page
+labels:
+  button: "Create account"
+feedback:
+  success: null  # navigates to verify-email
+read_models: [rm:identity.pending-verification]
+screens:
+  - screen: sign-up
+    fields:
+      - field: name
+        reads_from: form-input
+      - field: email address
+        reads_from: form-input
+      - field: password
+        reads_from: form-input
+  - screen: verify-email
+    fields:
+      - field: email address
+        reads_from: rm:identity.pending-verification

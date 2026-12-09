@@ -1,0 +1,67 @@
+@import "@fontsource/cabin/400.css";
+@import "@fontsource/cabin/600.css";
+@import "@fontsource/cabin-condensed/600.css";
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Tailwind theme bound ONLY to brand tokens (ADR-008, .claude/rules/brand.md).
+ * `initial` clears Tailwind's default palette, sizes, radii and shadows so a
+ * non-token value cannot be expressed as a utility class.
+ */
+@theme {
+  --color-*: initial;
+  --color-ground: var(--cp-color-ground);
+  --color-surface: var(--cp-color-surface);
+  --color-surface-muted: var(--cp-color-surface-muted);
+  --color-border: var(--cp-color-border);
+  --color-border-strong: var(--cp-color-border-strong);
+  --color-ink: var(--cp-color-text);
+  --color-body: var(--cp-color-text-body);
+  --color-muted: var(--cp-color-text-muted);
+  --color-accent: var(--cp-color-accent);
+  --color-accent-strong: var(--cp-color-accent-strong);
+  --color-on-accent: var(--cp-color-on-accent);
+  --color-highlight: var(--cp-color-highlight);
+  --color-highlight-strong: var(--cp-color-highlight-strong);
+  --color-sky: var(--cp-color-sky);
+  --color-good: var(--cp-color-good);
+  --color-warn: var(--cp-color-warn);
+  --color-critical: var(--cp-color-critical);
+
+  --font-*: initial;
+  --font-sans: var(--cp-font-family);
+  --font-condensed: var(--cp-font-family-condensed);
+  --font-weight-*: initial;
+  --font-weight-regular: var(--cp-font-weight-regular);
+  --font-weight-strong: var(--cp-font-weight-strong);
+
+  --text-*: initial;
+  --text-xs: var(--cp-size-xs);
+  --text-sm: var(--cp-size-sm);
+  --text-md: var(--cp-size-md);
+  --text-lg: var(--cp-size-lg);
+  --text-xl: var(--cp-size-xl);
+  --text-figure: var(--cp-size-figure);
+
+  --spacing: var(--cp-space-1); /* 4px base of the token scale */
+
+  --radius-*: initial;
+  --radius-sm: var(--cp-radius-sm);
+  --radius-md: var(--cp-radius-md);
+  --radius-lg: var(--cp-radius-lg);
+
+  --shadow-*: initial;
+  --shadow-raised: var(--cp-elevation-raised);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  font-family: var(--cp-font-family);
+  font-size: var(--cp-size-md);
+  color: var(--cp-color-text-body);
+  background: var(--cp-color-ground);
+}

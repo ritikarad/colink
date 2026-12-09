@@ -1,0 +1,19 @@
+# design/flows/identity.delete-account.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: account
+cta: delete
+command: cmd:identity.delete-account
+event: evt:identity.account-deleted
+severity: irreversible-high-value
+surface: dialog
+labels:
+  button: "Delete account"
+feedback:
+  success: "Account deleted"
+read_models: [rm:identity.me]
+screens:
+  - screen: account
+    fields:
+      - field: email address
+        reads_from: rm:identity.me

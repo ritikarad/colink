@@ -1,0 +1,48 @@
+# Intended architecture — colink (system umbrella)
+# Semantic sections authored by /waypoint.specify (2026-12-08, spec: .waypoint/specs/colink-mvp.md).
+# Structural sections are left to /waypoint.architect. Becomes APPROVED_INTENT only after
+# merge to main + `waypoint memory sync`.
+version: 1
+
+context:
+  id: bc:colink
+  name: colink
+  description: >-
+    System umbrella for CoLink: a private second brain plus a public intro and
+    Q&A board for CoPoint members. Split into six bounded contexts —
+    bc:identity, bc:profile, bc:notebook, bc:qa, bc:growth, bc:insights —
+    each defined in its own file. Public zone (profile, qa) must never depend
+    on private zone (notebook, growth).
+
+concepts:
+  - id: concept:colink.public-zone
+    kind: concept
+    name: Public zone
+    definition: Content every signed-in member can view — member intros and the Q&A board.
+  - id: concept:colink.private-zone
+    kind: concept
+    name: Private zone
+    definition: Content visible only to its owner — notebook and personal-growth items.
+
+use_cases: []
+
+vocabulary:
+  - { term: Member, meaning: "A CoPoint person with a CoLink account and a public intro", zone: shared }
+  - { term: Person, meaning: "An owner's private entry about someone; linked to a Member or entered manually (renamed from Colleague, ADR-013)", zone: shared, status: provisional }
+  - { term: Owner, meaning: "The member a private item belongs to", zone: domain-only }
+
+layers:
+  - { id: layer:colink.presentation, order: 4, description: "Next.js routes and API route handlers (thin)" }
+  - { id: layer:colink.shared, order: -1, description: "shared kernel: domain primitives, http wrapper, ui kit, api client" }
+aggregates: []
+ports: []
+adapters: []
+rules:
+  - { id: rule:colink.public-not-private, type: MUST_NOT_DEPEND_ON, source: [bc:profile, bc:qa], target: [bc:notebook, bc:growth], severity: error }
+  - { id: rule:colink.no-foreign-internals, type: MUST_NOT_DEPEND_ON, source: "bc:*", target: "other context's domain/infrastructure (use published ports)", severity: error }
+  - { id: rule:colink.presentation-thin, type: MUST_NOT_DEPEND_ON, source: "src/app/**", target: "contexts/*/domain, contexts/*/infrastructure (except container.ts)", severity: error }
+  - { id: rule:colink.file-size, type: FITNESS, check: "scripts/check-size.mjs", threshold: 465, severity: error }
+code_mapping:
+  - { match: 'src/app/**', realizes_layer: layer:colink.presentation }
+  - { match: 'src/shared/**', realizes_layer: layer:colink.shared }
+target_state: []

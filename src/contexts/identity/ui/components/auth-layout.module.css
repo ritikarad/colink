@@ -1,0 +1,129 @@
+/* Auth two-column layout (COLINK-SIGNIN-HANDOFF): decorative hero + card. Tokens only. */
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.8; }
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--cp-color-surface-muted);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--cp-space-8) * 1.5) calc(var(--cp-space-8) + var(--cp-space-6));
+  color: var(--cp-color-on-accent);
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--cp-hero-glow) 0%,
+    var(--cp-color-accent) 45%,
+    var(--cp-hero-edge) 100%
+  );
+}
+
+/* Faint starfield, CSS only. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--cp-hero-star), transparent),
+    radial-gradient(1px 1px at 78% 12%, var(--cp-hero-planet-soft), transparent),
+    radial-gradient(1.5px 1.5px at 88% 46%, var(--cp-hero-star), transparent),
+    radial-gradient(1px 1px at 6% 62%, var(--cp-hero-planet-soft), transparent),
+    radial-gradient(1px 1px at 30% 88%, var(--cp-hero-star), transparent),
+    radial-gradient(1.5px 1.5px at 64% 80%, var(--cp-hero-planet-soft), transparent),
+    radial-gradient(1px 1px at 52% 8%, var(--cp-hero-star), transparent),
+    radial-gradient(1px 1px at 94% 72%, var(--cp-hero-star), transparent),
+    radial-gradient(1px 1px at 20% 40%, var(--cp-hero-planet-soft), transparent),
+    radial-gradient(1px 1px at 70% 30%, var(--cp-hero-star), transparent);
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+
+.heroLogo {
+  height: auto;
+  position: relative;
+  width: 132px;
+}
+
+.headline {
+  position: relative;
+  margin-top: var(--cp-space-6);
+  font-size: var(--cp-size-display);
+  line-height: 1.2;
+  font-weight: var(--cp-font-weight-strong);
+  letter-spacing: -0.01em;
+}
+
+.subline {
+  position: relative;
+  margin-top: var(--cp-space-3);
+  font-size: var(--cp-size-lg);
+  line-height: 1.5;
+  color: var(--cp-hero-planet-soft);
+}
+
+.footer {
+  position: relative;
+  margin-top: calc(var(--cp-space-6) + var(--cp-space-1));
+  font-size: var(--cp-size-sm);
+  opacity: 0.7;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--cp-space-8) + var(--cp-space-2));
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--cp-color-ground);
+  border: 1px solid var(--cp-color-border);
+  border-radius: var(--cp-radius-lg);
+  padding: var(--cp-space-8);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: var(--cp-space-3);
+  margin-bottom: var(--cp-space-6);
+}
+
+.brandMark {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.product {
+  font-size: var(--cp-size-figure);
+  font-weight: var(--cp-font-weight-strong);
+  line-height: 1.1;
+  color: var(--cp-color-text);
+}
+
+.company {
+  font-size: var(--cp-size-lg);
+  color: var(--cp-color-text-muted);
+}
+
+@media (max-width: 959px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .hero { display: none; }
+  .main { padding: var(--cp-space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+}

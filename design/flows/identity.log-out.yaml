@@ -1,0 +1,21 @@
+# design/flows/identity.log-out.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: account
+cta: log-out
+command: cmd:identity.log-out
+event: evt:identity.logged-out
+severity: recoverable
+surface: inline
+labels:
+  button: "Log out"
+feedback:
+  success: null  # navigates to log-in
+read_models: [rm:identity.me]
+screens:
+  - screen: colink-home
+    fields:
+      - field: name
+        reads_from: rm:identity.me
+      - field: email address
+        reads_from: rm:identity.me

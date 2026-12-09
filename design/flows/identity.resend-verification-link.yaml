@@ -1,0 +1,23 @@
+# design/flows/identity.resend-verification-link.yaml — CTA lineage, recorded by /waypoint.design-flow 2026-12-08
+version: 3
+context: identity
+object: verification link
+cta: resend
+command: cmd:identity.resend-verification
+event: evt:identity.verification-sent
+severity: recoverable
+surface: inline
+labels:
+  button: "Resend verification link"
+feedback:
+  success: null  # inline confirmation 'Verification link sent'
+read_models: [rm:identity.pending-verification]
+screens:
+  - screen: verify-email
+    fields:
+      - field: email address
+        reads_from: rm:identity.pending-verification
+  - screen: log-in
+    fields:
+      - field: email address
+        reads_from: rm:identity.pending-verification

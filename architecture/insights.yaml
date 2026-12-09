@@ -1,0 +1,39 @@
+# Intended architecture — bc:insights (Phase 6, read-only, viewer-scoped). Semantic sections by /waypoint.specify.
+version: 1
+context:
+  id: bc:insights
+  name: Insights
+  description: >-
+    Read models over other contexts — search, who-to-ask, weekly recap, AI
+    summary. Owns no source of truth; every result is filtered to the viewer
+    (public content + the viewer's own private items).
+concepts:
+  - { id: concept:insights.search, kind: concept, name: Search, definition: "Viewer-scoped query across public and own private items" }
+  - { id: concept:insights.who-to-ask, kind: concept, name: Who to ask, definition: "Ranked members for a topic" }
+  - { id: concept:insights.recap, kind: concept, name: Weekly recap, definition: "Summary of the viewer's week" }
+use_cases:
+  - { id: uc:insights.search, name: Search, actor: member, involves: [concept:insights.search] }
+  - { id: uc:insights.find-who-to-ask, name: Find who to ask, actor: member, involves: [concept:insights.who-to-ask] }
+  - { id: uc:insights.view-recap, name: View weekly recap, actor: member, involves: [concept:insights.recap] }
+vocabulary:
+  - { term: Who to ask, zone: ui-only, status: provisional }
+  - { term: Recap, zone: ui-only }
+layers:
+  - { id: layer:insights.domain, order: 0, description: "aggregates, VOs, domain services, repository interfaces" }
+  - { id: layer:insights.application, order: 1, description: "one use case per file, ports, DTOs" }
+  - { id: layer:insights.infrastructure, order: 2, description: "Drizzle schema/repos/mappers, port adapters, container" }
+  - { id: layer:insights.ui, order: 3, description: "context components and hooks" }
+aggregates: []  # read models only — owns no source of truth
+ports:
+  - { id: port:insights.search-index, name: SearchIndex, description: "Phase 6; viewer-scoped" }
+adapters:
+  - { id: adapter:insights.pg-fulltext, implements: port:insights.search-index, tech: Postgres full-text (Phase 6) }
+rules:
+  - { id: rule:insights.domain-pure, type: MUST_NOT_DEPEND_ON, source: layer:insights.domain, target: [layer:insights.application, layer:insights.infrastructure, layer:insights.ui], severity: error }
+  - { id: rule:insights.app-no-infra, type: MUST_NOT_DEPEND_ON, source: layer:insights.application, target: [layer:insights.infrastructure, layer:insights.ui], severity: error }
+code_mapping:
+  - { match: 'src/contexts/insights/domain/**', realizes_layer: layer:insights.domain }
+  - { match: 'src/contexts/insights/application/**', realizes_layer: layer:insights.application }
+  - { match: 'src/contexts/insights/infrastructure/**', realizes_layer: layer:insights.infrastructure }
+  - { match: 'src/contexts/insights/ui/**', realizes_layer: layer:insights.ui }
+target_state: []

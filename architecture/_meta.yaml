@@ -1,0 +1,9 @@
+# architecture/_meta.yaml — project ontology extensions (create-only seed)
+# Register custom kinds/rel-types here; they sync with zero migrations.
+# Defaults already registered: bc, agg, entity, vo, concept, policy, uc,
+# port, adapter, layer, rule, adr.
+version: 1
+kinds:
+  - { id: rm, description: "Read model composed for a screen (no behaviour, no identity); added by /waypoint.architect rev 2" }
+rel_types:
+  - { id: FITNESS, description: "Mechanical fitness check run in CI (script + threshold); added by /waypoint.architect 2026-12-08 for the 465-line file rule" }

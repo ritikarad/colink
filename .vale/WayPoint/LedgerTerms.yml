@@ -1,0 +1,18 @@
+extends: substitution
+message: "Use the ledger term '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  activation link: verification link
+  confirmation link: verification link
+  credentials: password
+  login: account
+  login email: email address
+  magic link: reset link
+  passcode: password
+  passphrase: password
+  profile: account
+  recovery link: reset link
+  registration: account
+  user account: account
+  username: email address
